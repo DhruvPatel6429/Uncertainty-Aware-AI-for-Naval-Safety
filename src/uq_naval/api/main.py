@@ -211,34 +211,68 @@ def create_app():
 
     # ─── Experiment endpoints ─────────────────────────────
 
+    @app.get("/experiments/trained-model")
+    def get_trained_model_results():
+        """Return REAL evaluation results from the trained ship classifier.
+
+        Reads from reports/training_results.json if available. If not, returns
+        a 'not-evaluated' status. This endpoint serves genuine (not illustrative)
+        metrics computed from a model trained on the synthetic ship dataset.
+        """
+        import json
+        from pathlib import Path
+        results_path = Path("reports/training_results.json")
+        if not results_path.exists():
+            return {
+                "status": "not-evaluated",
+                "message": "Run scripts/train_ship_classifier_numpy.py to generate real results",
+            }
+        with open(results_path, encoding="utf-8") as f:
+            return json.load(f)
+
     @app.get("/experiments/reliability")
     def get_reliability_diagram(
         n_samples: int = 200,
         n_bins: int = 15,
         seed: int = 0,
     ):
-        """Compute a reliability diagram from synthetic data.
+        """Compute a reliability diagram.
 
-        Returns binned confidence vs. accuracy data suitable for plotting
-        a reliability diagram in the frontend.
+        If trained model results exist (reports/training_results.json), returns
+        REAL measured data. Otherwise falls back to illustrative synthetic data.
         """
+        import json
+        from pathlib import Path
+        results_path = Path("reports/training_results.json")
+        if results_path.exists():
+            with open(results_path, encoding="utf-8") as f:
+                trained = json.load(f)
+            if "reliability_diagram" in trained.get("results", {}):
+                rd = trained["results"]["reliability_diagram"]
+                return {
+                    "bin_centers": rd["bin_centers"],
+                    "bin_accuracies": rd["bin_accuracies"],
+                    "bin_confidences": rd["bin_confidences"],
+                    "bin_counts": rd["bin_counts"],
+                    "n_bins": len(rd["bin_centers"]),
+                    "ece": rd["ece"],
+                    "provenance": "measured",
+                    "source": "trained_model",
+                }
+
+        # Fallback to synthetic
         from ..data.synthetic import generate_calibration_data
         data = generate_calibration_data(n_samples=n_samples, n_classes=5, feature_dim=32, seed=seed)
-
-        # Use a simple numpy MLP to produce probabilities
         model = NumpyMLP(input_dim=32, n_classes=5, seed=seed)
         probs_list, labels_list = [], []
         for x, y in data:
             logits = model(x)
-            # Squeeze batch dimension — NumpyMLP returns (1, C)
             logits = np.asarray(logits).ravel()
             probs = np.exp(logits) / np.exp(logits).sum()
             probs_list.append(probs)
             labels_list.append(y)
-
         probs = np.stack(probs_list)
         labels = np.array(labels_list)
-
         diagram = compute_reliability_diagram(probs, labels, n_bins=n_bins)
         return {
             "bin_centers": diagram.bin_centers.tolist(),
@@ -302,11 +336,28 @@ def create_app():
 
     @app.get("/experiments/fpr95")
     def get_fpr95(n_in_dist: int = 100, n_out_dist: int = 100, seed: int = 0):
-        """Compute FPR95 for OOD detection using synthetic data."""
+        """Compute FPR95 for OOD detection.
+
+        If trained model results exist, returns the REAL measured FPR95.
+        Otherwise falls back to illustrative synthetic data.
+        """
+        import json
+        from pathlib import Path
+        results_path = Path("reports/training_results.json")
+        if results_path.exists():
+            with open(results_path, encoding="utf-8") as f:
+                trained = json.load(f)
+            if "fpr95" in trained.get("results", {}):
+                return {
+                    "fpr95": trained["results"]["fpr95"],
+                    "n_in_dist": trained["dataset"]["n_test"],
+                    "n_out_dist": 0,
+                    "provenance": "measured",
+                    "source": "trained_model",
+                }
+
         rng = np.random.default_rng(seed)
-        # In-dist uncertainties: low (model is confident)
         in_dist = rng.uniform(0, 0.3, n_in_dist)
-        # OOD uncertainties: high (model is uncertain)
         out_dist = rng.uniform(0.5, 1.0, n_out_dist)
         result = fpr95(in_dist, out_dist)
         return {
@@ -318,7 +369,27 @@ def create_app():
 
     @app.get("/experiments/brier-decomposition")
     def get_brier_decomposition(n_samples: int = 200, seed: int = 0):
-        """Compute Brier score decomposition from synthetic data."""
+        """Compute Brier score decomposition.
+
+        If trained model results exist, returns the REAL measured decomposition.
+        Otherwise falls back to illustrative synthetic data.
+        """
+        import json
+        from pathlib import Path
+        results_path = Path("reports/training_results.json")
+        if results_path.exists():
+            with open(results_path, encoding="utf-8") as f:
+                trained = json.load(f)
+            if "brier_decomposition" in trained.get("results", {}):
+                bd = trained["results"]["brier_decomposition"]
+                return {
+                    "brier": trained["results"]["brier_score"],
+                    "reliability": bd["reliability"],
+                    "resolution": bd["resolution"],
+                    "uncertainty": bd["uncertainty"],
+                    "provenance": "measured",
+                    "source": "trained_model",
+                }
         from ..data.synthetic import generate_calibration_data
         data = generate_calibration_data(n_samples=n_samples, n_classes=5, feature_dim=32, seed=seed)
         model = NumpyMLP(input_dim=32, n_classes=5, seed=seed)

@@ -1,0 +1,25 @@
+{
+  "output_dir": "data/ship_dataset",
+  "n_classes": 5,
+  "ship_classes": [
+    "cargo",
+    "tanker",
+    "passenger",
+    "fishing",
+    "naval"
+  ],
+  "n_vessels_per_class": 10,
+  "n_frames_per_vessel": 20,
+  "total_images": 1000,
+  "class_counts": {
+    "cargo": 200,
+    "tanker": 200,
+    "passenger": 200,
+    "fishing": 200,
+    "naval": 200
+  },
+  "image_size": 64,
+  "seed": 42,
+  "provenance": "synthetic",
+  "description": "Synthetic ship image dataset generated procedurally. Each image is a 64x64 RGB rendering of a ship silhouette on an ocean background with class-specific hull shapes and augmentation. Suitable for framework validation \u2014 NOT for real-world deployment claims."
+}
