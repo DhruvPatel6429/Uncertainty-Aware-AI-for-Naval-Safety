@@ -1,17 +1,53 @@
-                                 Apache License
-                           Version 2.0, January 2004
-                        http://www.apache.org/licenses/
+# PROPRIETARY LICENSE
+## UQ-AI NAVAL PROJECT
 
-   Copyright 2026 UQ-AI Naval Project (Principal Investigator, self-funded)
+**Copyright © 2026 Dhruv Patel. All Rights Reserved.**
 
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
+### 1. Ownership and Intellectual Property
 
-       http://www.apache.org/licenses/LICENSE-2.0
+The UQ-AI Naval Project, including all associated source code, software architecture, algorithms, models, methodologies, documentation, technical specifications, designs, and original implementations, is the exclusive intellectual property of **Mr. Dhruv Patel**, who serves as the Principal Investigator of this project.
 
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
+All rights, title, and interest in and to the project and its original components remain exclusively vested in Mr. Dhruv Patel, except where otherwise expressly established through a separate written agreement.
+
+### 2. Restricted Use
+
+No license, permission, or authorization is granted by default to any individual, organization, institution, or third party to use, reproduce, distribute, publish, sublicense, or commercially exploit this project or any substantial part thereof.
+
+Any such use requires prior explicit written authorization from the intellectual property owner.
+
+### 3. Modification and Derivative Works
+
+Any modification, alteration, adaptation, extension, integration, or creation of derivative works based on this project requires prior written approval from **Mr. Dhruv Patel**.
+
+No individual or entity may independently modify, extend, or redistribute the project's original implementations without obtaining the owner's express written consent.
+
+### 4. Attribution and Ownership Protection
+
+Any authorized use of this project must preserve all applicable copyright notices, ownership declarations, and attribution requirements.
+
+Access to this repository, its source code, or its documentation shall not be interpreted as granting or transferring any ownership, intellectual property rights, or implied license to the recipient.
+
+No person or entity may claim authorship or ownership of the project's original intellectual property.
+
+### 5. Authorization
+
+Any exception to the restrictions outlined in this license must be explicitly documented and approved in writing by:
+
+**Mr. Dhruv Patel**  
+Principal Investigator & Intellectual Property Owner  
+UQ-AI Naval Project
+
+Permissions shall be limited to the specific scope and conditions expressly authorized.
+
+### 6. Disclaimer of Warranty
+
+This project is provided on an "AS IS" basis, without warranties or representations of any kind, whether express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, and non-infringement, to the maximum extent permitted by applicable law.
+
+The intellectual property owner shall not be liable for claims, damages, or other liabilities arising from unauthorized use or distribution of this project, to the extent permitted by applicable law.
+
+---
+
+**ALL RIGHTS RESERVED.**
+
+Copyright © 2026 Dhruv Patel.  
+UQ-AI Naval Project.
